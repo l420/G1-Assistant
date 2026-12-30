@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G1 Assistant</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #10233d;
+  color: white;
+  text-align: center;
+}
+main { padding: 35px 20px; }
+h1 { color: #64c8ff; }
+.mic {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  border: 0;
+  background: #168bd2;
+  color: white;
+  font-size: 42px;
+  margin: 25px;
+}
+.card {
+  background: #203c5e;
+  padding: 18px;
+  margin: 12px;
+  border-radius: 14px;
+}
+button { cursor: pointer; }
+</style>
+</head>
+<body>
+<main>
+<h1>G1 Assistant</h1>
+<p>Your Personal AI Assistant</p>
+<h2>வணக்கம்! நான் G1.</h2>
+<button class="mic" onclick="listen()">🎙️</button>
+<p id="status">Tap mic and speak</p>
+<div class="card" id="answer">How can I help you?</div>
+<div class="card">💰 Expenses</div>
+<div class="card">⏰ Reminders</div>
+<div class="card">📝 Notes</div>
+<div class="card">✅ Tasks</div>
+</main>
+<script>
+function listen() {
+  const Speech = window.SpeechRecognition ||
+                 window.webkitSpeechRecognition;
+  if (!Speech) {
+    document.getElementById("status").innerText =
+      "Speech recognition not supported";
+    return;
+  }
+  const rec = new Speech();
+  rec.lang = "ta-IN";
+  document.getElementById("status").innerText =
+    "Listening...";
+  rec.onresult = function(e) {
+    const words = e.results[0][0].transcript;
+    document.getElementById("answer").innerText = words;
+    document.getElementById("status").innerText =
+      "You said: " + words;
+    speechSynthesis.speak(new SpeechSynthesisUtterance(words));
+  };
+  rec.onerror = () => {
+    document.getElementById("status").innerText =
+      "Please try again";
+  };
+  rec.start();
+}
+</script>
+</body>
+</html>
